@@ -1,0 +1,206 @@
+/* -----------------------------------
+MAIN APP
+----------------------------------- */
+
+.stApp {
+
+    background-color: #0f172a;
+
+    color: white;
+}
+
+/* -----------------------------------
+SIDEBAR
+----------------------------------- */
+
+section[data-testid="stSidebar"] {
+
+    background: #111827;
+
+    border-right: 1px solid #374151;
+}
+
+/* -----------------------------------
+CARDS
+----------------------------------- */
+
+div[data-testid="metric-container"] {
+
+    background: rgba(255,255,255,0.05);
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.3);
+}
+
+/* -----------------------------------
+BUTTONS
+----------------------------------- */
+
+.stButton button {
+
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: white;
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 10px 20px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.stButton button:hover {
+
+    transform: scale(1.03);
+
+    opacity: 0.9;
+}
+
+/* -----------------------------------
+INPUTS
+----------------------------------- */
+
+.stTextInput input {
+
+    border-radius: 10px;
+
+    border: 1px solid #374151;
+
+    background-color: #1f2937;
+
+    color: white;
+}
+
+/* -----------------------------------
+TABLES
+----------------------------------- */
+
+[data-testid="stDataFrame"] {
+
+    border-radius: 15px;
+
+    overflow: hidden;
+}
+
+/* -----------------------------------
+CUSTOM KPI CARDS
+----------------------------------- */
+
+.kpi-card {
+
+    background: linear-gradient(
+        135deg,
+        rgba(37,99,235,0.25),
+        rgba(124,58,237,0.25)
+    );
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.3s;
+
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.3);
+
+    text-align: center;
+}
+
+.kpi-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0px 8px 30px rgba(37,99,235,0.4);
+}
+
+.kpi-title {
+
+    font-size: 18px;
+
+    color: #cbd5e1;
+
+    margin-bottom: 10px;
+}
+
+.kpi-value {
+
+    font-size: 34px;
+
+    font-weight: bold;
+
+    color: white;
+}
+
+.kpi-growth {
+
+    margin-top: 10px;
+
+    color: #22c55e;
+
+    font-size: 16px;
+}
+
+.kpi-card {
+
+    background: #111827;
+
+    border-radius: 20px;
+
+    padding: 20px;
+
+    text-align: center;
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.3);
+
+    transition: 0.3s;
+}
+
+.kpi-card:hover {
+
+    transform: translateY(-5px);
+}
+
+.kpi-title {
+
+    font-size: 18px;
+
+    color: #cbd5e1;
+
+    margin-bottom: 10px;
+}
+
+.kpi-value {
+
+    font-size: 32px;
+
+    font-weight: bold;
+
+    color: white;
+}
+
+.kpi-growth {
+
+    margin-top: 10px;
+
+    color: #22c55e;
+}
