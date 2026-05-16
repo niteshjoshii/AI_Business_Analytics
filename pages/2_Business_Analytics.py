@@ -6,7 +6,7 @@ import plotly.express as px
 # PAGE TITLE
 # -----------------------------------
 
-st.title("📊 Advanced Business Analytics")
+st.title(" Advanced Business Analytics")
 
 # -----------------------------------
 # CHECK DATASET
@@ -15,7 +15,7 @@ st.title("📊 Advanced Business Analytics")
 if "df" not in st.session_state:
 
     st.warning(
-        "⚠️ Please upload dataset from Home page."
+        " Please upload dataset from Home page."
     )
 
     st.stop()
@@ -78,7 +78,7 @@ for col in df.columns:
 
 if product_column and sales_column:
 
-    st.subheader("🏆 Top Performing Products")
+    st.subheader(" Top Performing Products")
 
     top_products = (
         df.groupby(product_column)[sales_column]
@@ -107,7 +107,7 @@ if product_column and sales_column:
     best_sales = top_products.iloc[0][sales_column]
 
     st.success(
-        f"🏆 Best product/service is "
+        f" Best product/service is "
         f"{best_product} with total "
         f"{sales_column} of "
         f"{round(best_sales, 2)}"
@@ -130,7 +130,7 @@ if category_column and sales_column:
 
     st.markdown("---")
 
-    st.subheader("📦 Category Performance")
+    st.subheader(" Category Performance")
 
     category_data = (
         df.groupby(category_column)[sales_column]
@@ -154,7 +154,7 @@ if category_column and sales_column:
     best_category = category_data.iloc[0][category_column]
 
     st.success(
-        f"📈 Best performing category is "
+        f" Best performing category is "
         f"{best_category}"
     )
 
@@ -177,7 +177,7 @@ if date_column and sales_column:
 
         st.markdown("---")
 
-        st.subheader("📅 Monthly Sales Trend")
+        st.subheader(" Monthly Sales Trend")
 
         df[date_column] = pd.to_datetime(
             df[date_column]
@@ -212,7 +212,7 @@ if date_column and sales_column:
     except:
 
         st.warning(
-            "⚠️ Date column processing failed."
+            " Date column processing failed."
         )
 
 # -----------------------------------
@@ -221,7 +221,7 @@ if date_column and sales_column:
 
 st.markdown("---")
 
-st.header("💡 AI Business Recommendations")
+st.header(" AI Business Recommendations")
 
 recommendations = []
 
@@ -235,7 +235,7 @@ if sales_column:
     if max_sales > avg_sales * 2:
 
         recommendations.append(
-            "🚀 Some products/services are performing extremely well. Increase marketing on these areas."
+            " Some products/services are performing extremely well. Increase marketing on these areas."
         )
 
 # missing values
@@ -244,7 +244,7 @@ missing_values = df.isnull().sum().sum()
 if missing_values > 0:
 
     recommendations.append(
-        "⚠️ Dataset contains missing values. Better data quality can improve insights."
+        " Dataset contains missing values. Better data quality can improve insights."
     )
 
 # duplicates
@@ -253,7 +253,7 @@ duplicate_rows = df.duplicated().sum()
 if duplicate_rows > 0:
 
     recommendations.append(
-        "⚠️ Duplicate records detected. Clean data improves analytics accuracy."
+        " Duplicate records detected. Clean data improves analytics accuracy."
     )
 
 # show recommendations
@@ -264,5 +264,5 @@ for rec in recommendations:
 if len(recommendations) == 0:
 
     st.success(
-        "✅ Business performance looks stable."
+        " Business performance looks stable."
     )

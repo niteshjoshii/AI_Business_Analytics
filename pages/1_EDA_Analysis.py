@@ -8,8 +8,7 @@ from utils.kpi_cards import create_kpi_card
 # PAGE TITLE
 # -----------------------------------
 
-st.title("📈 Automated EDA Analysis")
-
+st.title("Exploratory Data Analysis")
 # -----------------------------------
 # CHECK DATASET
 # -----------------------------------
@@ -17,7 +16,7 @@ st.title("📈 Automated EDA Analysis")
 if "df" not in st.session_state:
 
     st.warning(
-        "⚠️ Please upload dataset first."
+        " Please upload dataset first."
     )
 
     st.stop()
@@ -34,7 +33,7 @@ df = st.session_state["df"]
 
 st.sidebar.markdown("---")
 
-st.sidebar.subheader("🎯 Dataset Filters")
+st.sidebar.subheader(" Dataset Filters")
 
 filtered_df = df.copy()
 
@@ -106,7 +105,7 @@ smart_charts = generate_smart_charts(
 
 st.markdown("""
 
-# 🚀 AI Powered Exploratory Data Analysis
+#  AI Powered Exploratory Data Analysis
 
 Analyze business trends, distributions,
 outliers and correlations automatically.
@@ -119,27 +118,27 @@ outliers and correlations automatically.
 
 st.markdown("---")
 
-st.header("🤖 AI Executive Summary")
+st.header("Executive Summary")
 
 if insights["sales_column"] is not None:
 
     st.success(
-        f"💰 Total Sales: "
+        f" Total Sales: "
         f"{insights['total_sales']}"
     )
 
     st.info(
-        f"📈 Average Sales: "
+        f" Average Sales: "
         f"{insights['average_sales']}"
     )
 
     st.warning(
-        f"🚀 Growth Trend: "
+        f"Growth Trend: "
         f"{insights['growth_trend']}"
     )
 
     st.error(
-        f"🚨 Anomalies Detected: "
+        f" Anomalies Detected: "
         f"{insights['anomaly_count']}"
     )
 
@@ -150,7 +149,7 @@ if insights["sales_column"] is not None:
 for col, data in insights["top_categories"].items():
 
     st.success(
-        f"🏆 Top {col}: "
+        f"Top {col}: "
         f"{data['value']} "
         f"({data['count']} records)"
     )
@@ -159,7 +158,7 @@ for col, data in insights["top_categories"].items():
 # RECOMMENDATIONS
 # -----------------------------------
 
-st.subheader("💡 AI Recommendations")
+st.subheader(" AI Recommendations")
 
 for rec in insights["recommendations"]:
 
@@ -171,7 +170,7 @@ for rec in insights["recommendations"]:
 
 st.markdown("---")
 
-st.subheader("📄 Dataset Preview")
+st.subheader(" Dataset Preview")
 
 st.dataframe(
     filtered_df.head(),
@@ -182,7 +181,7 @@ st.dataframe(
 # DATASET INFORMATION
 # -----------------------------------
 
-st.subheader("📊 Dataset Information")
+st.subheader(" Dataset Information")
 col1, col2, col3, col4 = st.columns(4)
 
 with col1:
@@ -262,7 +261,7 @@ for col in filtered_df.columns:
 if len(numeric_columns) == 0:
 
     st.error(
-        "❌ No numeric columns found."
+        " No numeric columns found."
     )
 
     st.stop()
@@ -273,13 +272,13 @@ if len(numeric_columns) == 0:
 
 st.markdown("---")
 
-st.header("📈 Automated Business Analysis")
+st.header(" Automated Business Analysis")
 
 for column in numeric_columns:
 
     st.markdown("---")
 
-    st.subheader(f"📊 Analysis of {column}")
+    st.subheader(f" Analysis of {column}")
 
     # KPI CARDS
 
@@ -333,7 +332,7 @@ for column in numeric_columns:
 
 st.markdown("---")
 
-st.header("🧠 Smart Visualizations")
+st.header(" Smart Visualizations")
 
 for chart in smart_charts:
 
@@ -351,7 +350,7 @@ for chart in smart_charts:
     # AI INSIGHTS
     # -----------------------------------
 
-    st.subheader("🤖 Column Insights")
+    st.subheader("Column Insights")
 
     avg_value = filtered_df[column].mean()
 
@@ -362,22 +361,22 @@ for chart in smart_charts:
     std_value = filtered_df[column].std()
 
     st.write(
-        f"✅ Average {column}: "
+        f"verage {column}: "
         f"{round(avg_value, 2)}"
     )
 
     st.write(
-        f"📈 Highest {column}: "
+        f" Highest {column}: "
         f"{round(max_value, 2)}"
     )
 
     st.write(
-        f"📉 Lowest {column}: "
+        f" Lowest {column}: "
         f"{round(min_value, 2)}"
     )
 
     st.write(
-        f"📊 Standard deviation: "
+        f" Standard deviation: "
         f"{round(std_value, 2)}"
     )
 
@@ -400,13 +399,13 @@ for chart in smart_charts:
         if last_value > first_value:
 
             st.success(
-                f"🚀 {column} shows increasing trend."
+                f" {column} shows increasing trend."
             )
 
         else:
 
             st.warning(
-                f"⚠️ {column} shows declining trend."
+                f" {column} shows declining trend."
             )
 
 # -----------------------------------
@@ -417,7 +416,7 @@ if len(numeric_columns) > 1:
 
     st.markdown("---")
 
-    st.subheader("🔥 Correlation Heatmap")
+    st.subheader(" Correlation Heatmap")
 
     correlation = (
         filtered_df[numeric_columns]
@@ -446,10 +445,10 @@ if len(numeric_columns) > 1:
 
 st.markdown("---")
 
-st.subheader("📌 Final EDA Summary")
+st.subheader(" Final EDA Summary")
 
 st.success(
-    "✅ Automated EDA completed successfully."
+    " Automated EDA completed successfully."
 )
 
 st.write(

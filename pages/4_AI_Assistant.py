@@ -6,7 +6,7 @@ from utils.query_engine import process_query
 # PAGE TITLE
 # -----------------------------------
 
-st.title("🤖 AI Data Analyst")
+st.title(" AI Data Analyst")
 
 # -----------------------------------
 # CHECK DATASET
@@ -15,7 +15,7 @@ st.title("🤖 AI Data Analyst")
 if "df" not in st.session_state:
 
     st.warning(
-        "⚠️ Please upload dataset first."
+        " Please upload dataset first."
     )
 
     st.stop()

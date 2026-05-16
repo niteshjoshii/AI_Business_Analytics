@@ -24,7 +24,7 @@ st.set_page_config(
 
     page_title="AI Business Analytics",
 
-    page_icon="📊",
+    page_icon="logo.jpeg",
 
     layout="wide",
 
@@ -38,50 +38,105 @@ st.markdown(
     """
     <style>
 
+    /* MAIN APP */
+
+    .stApp {
+
+        background-color: #0B1120;
+    }
+
     /* SIDEBAR */
 
     section[data-testid="stSidebar"] {
 
-        background: linear-gradient(
-            180deg,
-            #0F172A,
-            #111827
-        );
+        background-color: #111827;
 
-        border-right: 1px solid #1E293B;
+        border-right: 1px solid #1F2937;
     }
 
     /* SIDEBAR TEXT */
 
     section[data-testid="stSidebar"] * {
 
-        color: white;
+        color: #F9FAFB;
     }
 
     /* FILE UPLOADER */
 
     [data-testid="stFileUploader"] {
 
-        background-color: rgba(255,255,255,0.05);
+        background-color: #111827;
 
-        padding: 15px;
+        border: 1px solid #1F2937;
 
-        border-radius: 15px;
+        padding: 14px;
 
-        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 10px;
     }
 
     /* METRIC CARDS */
 
     [data-testid="metric-container"] {
 
-        background-color: rgba(255,255,255,0.05);
+        background-color: #111827;
 
-        border: 1px solid rgba(255,255,255,0.08);
+        border: 1px solid #1F2937;
 
-        padding: 15px;
+        padding: 18px;
 
-        border-radius: 15px;
+        border-radius: 12px;
+    }
+
+    /* BUTTONS */
+
+    .stButton > button {
+
+        background-color: #2563EB;
+
+        color: white;
+
+        border: none;
+
+        border-radius: 10px;
+
+        padding: 0.5rem 1rem;
+
+        font-weight: 500;
+    }
+
+    .stButton > button:hover {
+
+        background-color: #1D4ED8;
+    }
+
+    /* INPUT BOXES */
+
+    .stTextInput input,
+    .stSelectbox div[data-baseweb="select"] {
+
+        background-color: #111827;
+
+        color: white;
+
+        border: 1px solid #1F2937;
+
+        border-radius: 10px;
+    }
+
+    /* HEADINGS */
+
+    h1, h2, h3 {
+
+        color: #F9FAFB;
+
+        font-weight: 600;
+    }
+
+    /* REMOVE STREAMLIT TOP SPACE */
+
+    .block-container {
+
+        padding-top: 2rem;
     }
 
     </style>
@@ -102,7 +157,7 @@ if "logged_in" not in st.session_state:
 
 if not st.session_state["logged_in"]:
 
-    st.title("🔐 AI Dashboard Login")
+    st.title("Login")
 
     auth_mode = st.selectbox(
 
@@ -183,7 +238,7 @@ with st.sidebar:
     st.markdown(
         """
 
-        # 🚀 AI Dashboard
+        # Dashboard
 
         ### Professional Business Analytics Platform
 
@@ -198,7 +253,7 @@ with st.sidebar:
 
     uploaded_file = st.file_uploader(
 
-        "📂 Upload Dataset",
+        " Upload Dataset",
 
         type=["csv", "xlsx"]
 
@@ -252,27 +307,27 @@ with st.sidebar:
         st.session_state["df"] = df
 
         st.success(
-            "✅ Dataset Uploaded Successfully"
+            " Dataset Uploaded Successfully"
         )
 
 # -----------------------------------
 # HOME PAGE
 # -----------------------------------
 
-st.title("🏠 AI Business Intelligence Platform")
+st.title(" AI Business Intelligence Platform")
 
 st.markdown("""
 
-# 🚀 Professional AI Powered Analytics Dashboard
+#  Professional AI Powered Analytics Dashboard
 
 This platform provides:
 
-✅ Automated EDA  
-✅ Business Analytics  
-✅ AI Forecasting  
-✅ AI Assistant  
-✅ PDF Reports  
-✅ Smart Business Insights
+* Automated EDA  
+* Business Analytics  
+* AI Forecasting  
+* AI Assistant  
+* PDF Reports  
+* Smart Business Insights
 
 """)
 
@@ -314,10 +369,10 @@ if "df" in st.session_state:
     df = st.session_state["df"]
 
     st.success(
-        "✅ Dataset Loaded Successfully"
+        " Dataset Loaded Successfully"
     )
 
-    st.subheader("📄 Dataset Preview")
+    st.subheader(" Dataset Preview")
 
     st.dataframe(
         df.head(),
@@ -328,7 +383,7 @@ if "df" in st.session_state:
     # DATASET INFORMATION
     # -----------------------------------
 
-    st.subheader("📊 Dataset Information")
+    st.subheader(" Dataset Information")
 
     c1, c2, c3 = st.columns(3)
 
@@ -356,5 +411,5 @@ if "df" in st.session_state:
 else:
 
     st.info(
-        "📂 Upload a dataset from the sidebar to begin analysis."
+        " Upload a dataset from the sidebar to begin analysis."
     )

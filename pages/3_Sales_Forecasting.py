@@ -9,7 +9,7 @@ from sklearn.linear_model import LinearRegression
 # PAGE TITLE
 # -----------------------------------
 
-st.title("📈 AI Sales Forecasting")
+st.title(" AI Sales Forecasting")
 
 # -----------------------------------
 # CHECK DATASET
@@ -18,7 +18,7 @@ st.title("📈 AI Sales Forecasting")
 if "df" not in st.session_state:
 
     st.warning(
-        "⚠️ Please upload dataset from Home page."
+        " Please upload dataset from Home page."
     )
 
     st.stop()
@@ -63,7 +63,7 @@ for col in df.columns:
 if sales_column:
 
     st.success(
-        f"✅ Forecasting based on {sales_column}"
+        f" Forecasting based on {sales_column}"
     )
 
     try:
@@ -108,7 +108,7 @@ if sales_column:
             x="Future_Day",
             y="Predicted_Sales",
             markers=True,
-            title="📈 Future Sales Prediction"
+            title=" Future Sales Prediction"
         )
 
         st.plotly_chart(
@@ -120,7 +120,7 @@ if sales_column:
         # GROWTH ANALYSIS
         # -----------------------------------
 
-        st.subheader("🤖 Forecast Insights")
+        st.subheader(" Forecast Insights")
 
         predicted_growth = (
             (
@@ -152,7 +152,7 @@ if sales_column:
         if predicted_growth > 0:
 
             st.success(
-                "🚀 Business growth trend is positive."
+                " Business growth trend is positive."
             )
 
             st.info(
@@ -162,7 +162,7 @@ if sales_column:
         else:
 
             st.warning(
-                "⚠️ Growth trend looks weak."
+                " Growth trend looks weak."
             )
 
             st.info(
@@ -171,10 +171,10 @@ if sales_column:
 
     except Exception as e:
 
-        st.error(f"❌ Forecasting Error: {e}")
+        st.error(f" Forecasting Error: {e}")
 
 else:
 
     st.warning(
-        "⚠️ No sales/revenue column detected."
+        " No sales/revenue column detected."
     )
